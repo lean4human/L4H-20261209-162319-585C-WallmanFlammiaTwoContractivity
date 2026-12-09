@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $d\\ge 2$ and let $\\Lambda$ be a completely positive trace-preserving map on $M_d(\\mathbb{C})$ that is nonunitary.",
+      "id": "channel-and-dimension",
+      "lean_fragment": "  ∀ (d : ℕ), 2 ≤ d →\n    ∀ (Λ : WF1404CompletelyPositiveMap d)\n      (G : Subgroup (Matrix.unitaryGroup (Fin d) ℂ)) [Fintype G],\n      (∀ ρ : CStarMatrix (Fin d) (Fin d) ℂ, Matrix.trace (Λ ρ) = Matrix.trace ρ) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $G\\le U(d)$ be a finite exact unitary 2-design subgroup.",
+      "id": "finite-design-subgroup",
+      "lean_fragment": "      (G : Subgroup (Matrix.unitaryGroup (Fin d) ℂ)) [Fintype G],",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Nonunitary means there is no $V\\in U(d)$ with $\\Lambda(X)=VXV^\\dagger$ for every $X\\in M_d(\\mathbb{C})$.",
+      "id": "nonunitary-channel",
+      "lean_fragment": "      (¬ ∃ U : Matrix.unitaryGroup (Fin d) ℂ,\n        ∀ X : Matrix (Fin d) (Fin d) ℂ,\n          wf1404Action Λ X = U.val * X * U.val.conjTranspose) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The uniform average of $(\\overline U)^{\\otimes 2}\\otimes U^{\\otimes 2}$ over $G$ equals its Haar probability average over $U(d)$.",
+      "id": "exact-haar-moment",
+      "lean_fragment": "private def wf1404LiteralMoment {I : Type*} (U : Matrix I I ℂ) :\n    Matrix ((I × I) × (I × I)) ((I × I) × (I × I)) ℂ :=\n  Matrix.kronecker (Matrix.kronecker (U.map star) (U.map star))\n    (Matrix.kronecker U U)\n\nprivate noncomputable def wf1404HaarAverage (I : Type*) [Fintype I] [DecidableEq I] :\n    Matrix ((I × I) × (I × I)) ((I × I) × (I × I)) ℂ :=\n  fun r c => ∫ U : Matrix.unitaryGroup I ℂ,\n    wf1404LiteralMoment U.val r c\n      ∂(Measure.haarMeasure (⊤ : PositiveCompacts (Matrix.unitaryGroup I ℂ)))\n\n/-- Exact agreement of the uniform second moment with the Haar second moment. -/\nprivate noncomputable def wf1404IsUnitaryTwoDesign {d : ℕ}\n    (G : Subgroup (Matrix.unitaryGroup (Fin d) ℂ)) [Fintype G] : Prop :=\n  (Fintype.card G : ℂ)⁻¹ • (∑ g : G, wf1404LiteralMoment g.val.val) =\n    wf1404HaarAverage (Fin d)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $\\operatorname{Ad}_U(X)=UXU^\\dagger$ and set\n$$\nT_G(\\Lambda)=\\frac{1}{|G|}\\sum_{U\\in G}(\\operatorname{Ad}_U\\circ\\Lambda\\circ\\operatorname{Ad}_{U^\\dagger})^{\\otimes 2}.\n$$",
+      "id": "twirled-tensor-power",
+      "lean_fragment": "private noncomputable def wf1404ConjugatedEntry {d : ℕ} (Λ : WF1404CompletelyPositiveMap d)\n    (U : Matrix.unitaryGroup (Fin d) ℂ) (r c : Fin d × Fin d) : ℂ :=\n  (U.val * wf1404Action Λ (U.val.conjTranspose * Matrix.single c.1 c.2 1 * U.val) *\n    U.val.conjTranspose) r.1 r.2\n\n/-- Each summand uses the same group element in all tensor factors. -/\nprivate noncomputable def wf1404TwirledTensorPower {d : ℕ} (Λ : WF1404CompletelyPositiveMap d)\n    (G : Subgroup (Matrix.unitaryGroup (Fin d) ℂ)) [Fintype G] (n : ℕ) :\n    Matrix (Fin n → Fin d × Fin d) (Fin n → Fin d × Fin d) ℂ :=\n  fun r c => (Fintype.card G : ℂ)⁻¹ *\n    ∑ g : G, ∏ k : Fin n, wf1404ConjugatedEntry Λ g.val (r k) (c k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The twirl acts on the full complex tensor square $M_d(\\mathbb{C})^{\\otimes 2}$, with the same $U$ in both factors of each summand.",
+      "id": "full-complex-tensor-square",
+      "lean_fragment": "    Matrix (Fin n → Fin d × Fin d) (Fin n → Fin d × Fin d) ℂ :=\n  fun r c => (Fintype.card G : ℂ)⁻¹ *\n    ∑ g : G, ∏ k : Fin n, wf1404ConjugatedEntry Λ g.val (r k) (c k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does $T_G(\\Lambda)$ have at most one eigenvalue of modulus one, counted with algebraic multiplicity, for every such $d$, $\\Lambda$ and $G$?",
+      "id": "unit-circle-count",
+      "lean_fragment": "private noncomputable def wf1404IsNContractive {d : ℕ} (Λ : WF1404CompletelyPositiveMap d)\n    (G : Subgroup (Matrix.unitaryGroup (Fin d) ℂ)) [Fintype G] (n : ℕ) : Prop := by\n  classical\n  exact (((wf1404TwirledTensorPower Λ G n).charpoly.roots).filter\n    (fun z : ℂ => ‖z‖ = 1)).card ≤ 1\n\n/-- Wallman–Flammia's conjecture for finite exact unitary 2-design subgroups. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (d : ℕ), 2 ≤ d →\n    ∀ (Λ : WF1404CompletelyPositiveMap d)\n      (G : Subgroup (Matrix.unitaryGroup (Fin d) ℂ)) [Fintype G],\n      (∀ ρ : CStarMatrix (Fin d) (Fin d) ℂ, Matrix.trace (Λ ρ) = Matrix.trace ρ) →\n      wf1404IsUnitaryTwoDesign G →\n      (¬ ∃ U : Matrix.unitaryGroup (Fin d) ℂ,\n        ∀ X : Matrix (Fin d) (Fin d) ℂ,\n          wf1404Action Λ X = U.val * X * U.val.conjTranspose) →\n      wf1404IsNContractive Λ G 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f78c09933fff0658b0a22e8be5ec1101983e01c6",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the conjecture as a bound on algebraic multiplicities in the spectrum of the full two-copy conjugation twirl for finite exact unitary 2-design subgroups.",
+      "credit": "Joel J. Wallman and Steven T. Flammia posed the conjecture. Their Proposition 16 treats unital channels and the preceding paragraph gives the qubit corollary. The fixed TrureTuring result proves the finite exact-design scope.",
+      "motivation": "Theorem 17 uses two-contractivity of the noise channel to control the asymptotic variance of randomized benchmarking under the stated design hypotheses.",
+      "statement": "Let $d\\ge 2$ and let $\\Lambda$ be a completely positive trace-preserving map on $M_d(\\mathbb{C})$ that is nonunitary. Let $G\\le U(d)$ be a finite exact unitary 2-design subgroup. Write $\\operatorname{Ad}_U(X)=UXU^\\dagger$ and set\n$$\nT_G(\\Lambda)=\\frac{1}{|G|}\\sum_{U\\in G}(\\operatorname{Ad}_U\\circ\\Lambda\\circ\\operatorname{Ad}_{U^\\dagger})^{\\otimes 2}.\n$$\nDoes $T_G(\\Lambda)$ have at most one eigenvalue of modulus one, counted with algebraic multiplicity, for every such $d$, $\\Lambda$ and $G$?",
+      "title": "Wallman–Flammia two-contractivity conjecture for finite exact unitary 2-designs"
+    },
+    "zh": {
+      "contribution": "本目标将有限精确酉 2-设计子群的双份信道共轭平均表示成完整复张量平方上的矩阵，并按代数重数限制单位圆谱。",
+      "credit": "猜想由 Joel J. Wallman 和 Steven T. Flammia 提出。论文命题 16 处理保幺信道，前一段给出量子比特推论。TrureTuring 固定声明证明此处登记的有限精确设计范围。",
+      "motivation": "论文定理 17 以噪声信道的二阶收缩性为谱条件，分析给定精确酉设计下随机基准测试方差的渐近行为。",
+      "statement": "设 $d\\ge 2$，$\\Lambda$ 是复矩阵代数 $M_d(\\mathbb{C})$ 上的非酉、完全正且保迹的映射。设 $G\\le U(d)$ 是一个有限精确酉 2-设计子群。记 $\\operatorname{Ad}_U(X)=UXU^\\dagger$，并定义\n$$\nT_G(\\Lambda)=\\frac{1}{|G|}\\sum_{U\\in G}(\\operatorname{Ad}_U\\circ\\Lambda\\circ\\operatorname{Ad}_{U^\\dagger})^{\\otimes 2}.\n$$\n对每一组这样的 $d$、$\\Lambda$ 和 $G$，$T_G(\\Lambda)$ 按代数重数计是否至多有一个模为 1 的特征值？",
+      "title": "有限精确酉 2-设计下的 Wallman–Flammia 二阶收缩性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-162319-585C-WallmanFlammiaTwoContractivity",
+  "review_scope": {
+    "boundary_cases": "Dimension two is included. A unitary conjugation is excluded by the channel premise, and repeated roots on the unit circle contribute with algebraic multiplicities.",
+    "correspondence": {
+      "conclusion": "On the full complex tensor square, the multiset of characteristic-polynomial roots of modulus one has cardinality at most one.",
+      "correspondence": "The matrix entries implement the averaged two-copy conjugation in the matrix-unit product basis. The characteristic polynomial and its root multiplicities are invariant under the Liouville change of basis.",
+      "definitions": "Sections II, V.A and V.B specify finite exact design sampling, the conjugation twirl and square CPTP maps. Definition 15 applies that twirl to the tensor-power channel.",
+      "hypotheses": "The target takes any d at least two, a completely positive trace-preserving map, a finite exact unitary 2-design subgroup and exclusion of unitary conjugation on all matrices.",
+      "reviewer": "site-review-h6Lwn3GPEk4U8t4BBn7FYs9FuA2cZmvu8BtQNi2g_bo",
+      "scope": "The registered scope is the paper’s finite uniform exact-design setting and the forward nonunitary implication in all dimensions at least two. Proposition 16 and the qubit corollary supply partial results.",
+      "source_statement": "arXiv:1404.6025v4, Section VII, PDF page 24, conjecture just before Proposition 16, with Definition 15 on page 23 and the finite exact design protocol of Section II."
+    },
+    "dependencies": "The proposition uses Mathlib complete positivity, complex matrices, compact-group Haar measure and the characteristic polynomial. Fixed TrureTuring revision 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5 supplies the separate proof.",
+    "domains": "The state-space channel extends complex-linearly to the whole square matrix algebra on Fin d. The twirl acts on the tensor square of that algebra.",
+    "nonvacuity": "In dimension two a finite Clifford matrix group gives a design example and the completely depolarizing CPTP channel meets the nonunitarity premise.",
+    "preparer": "site-publication-f78c09933fff0658b0a22e8be5ec1101983e01c6",
+    "reviewer": "site-review-h6Lwn3GPEk4U8t4BBn7FYs9FuA2cZmvu8BtQNi2g_bo",
+    "source_sha256": "457714ffe64cbfdf2bb7adfa06dec3e2b0d4b5d358514ed1145b08a95dd6accc",
+    "target_digest": "f7408a523fd67db74affd2cf24c76a7da626eacbddd67008f02662a36bf7bca9"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Joel J. Wallman",
+      "Steven T. Flammia"
+    ],
+    "locator": "Section VII, PDF p. 24, unnumbered conjecture immediately before Proposition 16. Definition 15 is on p. 23. Section II, pp. 2–3, specifies the finite exact unitary 2-design, and Section V.A, p. 8, defines the group twirl.",
+    "path": "README.md",
+    "prior_credit": "Wallman and Flammia prove the unital case in Proposition 16 and state the qubit corollary in the preceding paragraph. The fixed TrureTuring declaration proves the finite exact-design conjecture in all dimensions d ≥ 2, including nonunital channels.",
+    "revision": "f78c09933fff0658b0a22e8be5ec1101983e01c6",
+    "sha256": "457714ffe64cbfdf2bb7adfa06dec3e2b0d4b5d358514ed1145b08a95dd6accc"
+  },
+  "source_digest": "457714ffe64cbfdf2bb7adfa06dec3e2b0d4b5d358514ed1145b08a95dd6accc",
+  "sources": {
+    "README.md": {
+      "sha256": "457714ffe64cbfdf2bb7adfa06dec3e2b0d4b5d358514ed1145b08a95dd6accc"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap\nimport Mathlib.Analysis.CStarAlgebra.CStarMatrix\nimport Mathlib.Analysis.Matrix.Spectrum\nimport Mathlib.LinearAlgebra.Matrix.Charpoly.Basic\nimport Mathlib.LinearAlgebra.Matrix.Permutation\nimport Mathlib.LinearAlgebra.Matrix.Vec\nimport Mathlib.Algebra.Polynomial.Roots\nimport Mathlib.MeasureTheory.Measure.Haar.Unique\nimport Mathlib.MeasureTheory.SpecificCodomains.Pi\nimport Mathlib.Topology.Algebra.Star.Unitary\n\nopen Matrix MeasureTheory TopologicalSpace\nopen scoped BigOperators Matrix.Norms.Elementwise\n\nlocal instance wf1404UnitaryCompactSpace (I : Type*) [Fintype I] [DecidableEq I] :\n    CompactSpace (Matrix.unitaryGroup I ℂ) := by\n  apply isCompact_iff_compactSpace.mp\n  apply Metric.isCompact_of_isClosed_isBounded\n  · exact isClosed_unitary (R := Matrix I I ℂ)\n  · apply (Metric.isBounded_closedBall (x := (0 : Matrix I I ℂ)) (r := 1)).subset\n    intro U hU\n    simp only [Metric.mem_closedBall, dist_zero_right]\n    rw [Matrix.norm_le_iff (by norm_num : (0 : ℝ) ≤ 1)]\n    exact entry_norm_bound_of_unitary hU\n\nlocal instance wf1404UnitaryMeasurableSpace (I : Type*) [Fintype I] [DecidableEq I] :\n    MeasurableSpace (Matrix.unitaryGroup I ℂ) :=\n  borel _\n\nlocal instance wf1404UnitaryBorelSpace (I : Type*) [Fintype I] [DecidableEq I] :\n    BorelSpace (Matrix.unitaryGroup I ℂ) :=\n  ⟨rfl⟩\n\nprivate def wf1404LiteralMoment {I : Type*} (U : Matrix I I ℂ) :\n    Matrix ((I × I) × (I × I)) ((I × I) × (I × I)) ℂ :=\n  Matrix.kronecker (Matrix.kronecker (U.map star) (U.map star))\n    (Matrix.kronecker U U)\n\nprivate noncomputable def wf1404HaarAverage (I : Type*) [Fintype I] [DecidableEq I] :\n    Matrix ((I × I) × (I × I)) ((I × I) × (I × I)) ℂ :=\n  fun r c => ∫ U : Matrix.unitaryGroup I ℂ,\n    wf1404LiteralMoment U.val r c\n      ∂(Measure.haarMeasure (⊤ : PositiveCompacts (Matrix.unitaryGroup I ℂ)))\n\n/-- Exact agreement of the uniform second moment with the Haar second moment. -/\nprivate noncomputable def wf1404IsUnitaryTwoDesign {d : ℕ}\n    (G : Subgroup (Matrix.unitaryGroup (Fin d) ℂ)) [Fintype G] : Prop :=\n  (Fintype.card G : ℂ)⁻¹ • (∑ g : G, wf1404LiteralMoment g.val.val) =\n    wf1404HaarAverage (Fin d)\n\nprivate abbrev WF1404CompletelyPositiveMap (d : ℕ) :=\n  CompletelyPositiveMap (CStarMatrix (Fin d) (Fin d) ℂ) (CStarMatrix (Fin d) (Fin d) ℂ)\n\nprivate noncomputable def wf1404Action {d : ℕ} (Λ : WF1404CompletelyPositiveMap d)\n    (X : Matrix (Fin d) (Fin d) ℂ) : Matrix (Fin d) (Fin d) ℂ :=\n  CStarMatrix.ofMatrix.symm (Λ (CStarMatrix.ofMatrix X))\n\nprivate noncomputable def wf1404ConjugatedEntry {d : ℕ} (Λ : WF1404CompletelyPositiveMap d)\n    (U : Matrix.unitaryGroup (Fin d) ℂ) (r c : Fin d × Fin d) : ℂ :=\n  (U.val * wf1404Action Λ (U.val.conjTranspose * Matrix.single c.1 c.2 1 * U.val) *\n    U.val.conjTranspose) r.1 r.2\n\n/-- Each summand uses the same group element in all tensor factors. -/\nprivate noncomputable def wf1404TwirledTensorPower {d : ℕ} (Λ : WF1404CompletelyPositiveMap d)\n    (G : Subgroup (Matrix.unitaryGroup (Fin d) ℂ)) [Fintype G] (n : ℕ) :\n    Matrix (Fin n → Fin d × Fin d) (Fin n → Fin d × Fin d) ℂ :=\n  fun r c => (Fintype.card G : ℂ)⁻¹ *\n    ∑ g : G, ∏ k : Fin n, wf1404ConjugatedEntry Λ g.val (r k) (c k)\n\nprivate noncomputable def wf1404IsNContractive {d : ℕ} (Λ : WF1404CompletelyPositiveMap d)\n    (G : Subgroup (Matrix.unitaryGroup (Fin d) ℂ)) [Fintype G] (n : ℕ) : Prop := by\n  classical\n  exact (((wf1404TwirledTensorPower Λ G n).charpoly.roots).filter\n    (fun z : ℂ => ‖z‖ = 1)).card ≤ 1\n\n/-- Wallman–Flammia's conjecture for finite exact unitary 2-design subgroups. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (d : ℕ), 2 ≤ d →\n    ∀ (Λ : WF1404CompletelyPositiveMap d)\n      (G : Subgroup (Matrix.unitaryGroup (Fin d) ℂ)) [Fintype G],\n      (∀ ρ : CStarMatrix (Fin d) (Fin d) ℂ, Matrix.trace (Λ ρ) = Matrix.trace ρ) →\n      wf1404IsUnitaryTwoDesign G →\n      (¬ ∃ U : Matrix.unitaryGroup (Fin d) ℂ,\n        ∀ X : Matrix (Fin d) (Fin d) ℂ,\n          wf1404Action Λ X = U.val * X * U.val.conjTranspose) →\n      wf1404IsNContractive Λ G 2\n",
+    "state": "preparing",
+    "target_digest": "f7408a523fd67db74affd2cf24c76a7da626eacbddd67008f02662a36bf7bca9"
+  },
+  "target_id": "proposition"
+}

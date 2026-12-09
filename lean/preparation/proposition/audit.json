@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension two is included, and the all-dimension conjecture permits nonunital channels in dimensions three and above as well.",
+      "clause": "channel-and-dimension",
+      "conclusion": "For each such channel satisfying the following design and nonunitarity premises, the target requires two-contractivity of the averaged tensor square.",
+      "definitions": "WF1404CompletelyPositiveMap uses the CStarMatrix presentation of the full complex matrix algebra, and wf1404Action reads the same map in ordinary matrix coordinates.",
+      "dependencies": "Complete positivity uses Mathlib CompletelyPositiveMap and CStarMatrix. Trace preservation is imposed directly as a universally quantified equality of complex traces.",
+      "hypotheses": "The type supplies complete positivity and the trace equality is required for every complex input, giving the equal-input-output-dimension CPTP channel of Section V.B.2.",
+      "nonvacuity": "The completely depolarizing map at dimension two is completely positive and trace preserving, and it is nonunitary because it sends pure states to the maximally mixed state.",
+      "quantifiers": "The outer universal binder ranges over natural matrix sizes, with two as the inclusive lower bound, and the inner binder ranges over all completely positive maps at the chosen size.",
+      "scope_and_credit": "Section V.B.2 specifies square CPTP maps and Section VII poses the nonunitary conjecture. The manuscript and target use the linear extension acting on all matrices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A trivial subgroup has an identity and a defined uniform average. At dimension at least two it would also have to pass the exact design test to qualify.",
+      "clause": "finite-design-subgroup",
+      "conclusion": "The bound must hold for the twirl over this same group, with the negative unitary-conjugation test on the channel as the remaining hypothesis.",
+      "definitions": "Matrix.unitaryGroup is the group of unitary matrices indexed by Fin d, and Subgroup equips its carrier with multiplication, inverses and identity.",
+      "dependencies": "The subgroup carrier and its Fintype instance provide the finite sum and positive cardinality. The ambient Matrix.unitaryGroup also supplies the domain of the Haar measure.",
+      "hypotheses": "Fintype makes the group sum finite. The next premise asks for exact equality of its two-copy moment with the normalized Haar moment.",
+      "nonvacuity": "Section II gives the qubit Clifford group as an example. One can use its finite matrix group with a finite phase convention, since scalar unitary phases cancel in the balanced moment.",
+      "quantifiers": "The subgroup binder ranges over every subgroup of the complex unitary matrices at the chosen dimension that has a Fintype instance and satisfies the separate design premise.",
+      "scope_and_credit": "Section II sets the finite exact sampling convention for the protocol, and Section VII uses the unitary 2-design twirl to formulate the conjecture in that setting.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Unitary conjugations, including the identity channel, fail the premise. Qubit nonunitary channels lie within the target and are covered by the paper’s corollary.",
+      "clause": "nonunitary-channel",
+      "conclusion": "The condition restricts the forward conjecture from nonunitarity to two-contractivity for the full averaged tensor square.",
+      "definitions": "wf1404Action is the completely positive map transported through CStarMatrix.ofMatrix. The right-hand side computes conjugation by a unitary using its conjugate transpose.",
+      "dependencies": "The condition uses only the matrix realization of the completely positive map, the unitary group subtype, matrix multiplication and conjugate transpose.",
+      "hypotheses": "After trace preservation and the design premise, the target assumes this negated existential. It applies whether the CPTP map fixes the identity or moves it.",
+      "nonvacuity": "An operation that replaces every input state by the maximally mixed state has several distinct inputs with the same output, so no invertible unitary conjugation implements it.",
+      "quantifiers": "The negated existential excludes a single unitary matrix that would implement the channel on every complex input matrix at the chosen dimension.",
+      "scope_and_credit": "The paper conjectures this forward implication in Section VII. Proposition 16 supplies the unital special case and its converse within the stated unital setting.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The subgroup contains the identity, so its averaging denominator is positive. The compact ambient unitary group supplies the Haar probability normalization.",
+      "clause": "exact-haar-moment",
+      "conclusion": "The design equality is a hypothesis on G. The spectral conclusion still uses the group sum of the twirled channel with two factors.",
+      "definitions": "wf1404LiteralMoment takes two entrywise conjugated copies and two plain copies by Kronecker products. wf1404HaarAverage integrates their entries over the compact unitary group.",
+      "dependencies": "The target defines compactness and Borel measurability for the unitary group and uses Mathlib Haar measure with the top positive compact as normalizing compact.",
+      "hypotheses": "The finite sum is divided by the cardinality of the whole subgroup. Its value must equal the moment against Haar measure normalized on the whole group.",
+      "nonvacuity": "The exact second-moment sampling condition is the one used for the Clifford example in Section II. It places a genuine restriction on which finite subgroups qualify.",
+      "quantifiers": "The equality is imposed for each eligible G and is a matrix equality, so it compares every pair of indices in the four-factor balanced moment.",
+      "scope_and_credit": "Section II specifies matching the second Haar moment. The displayed balanced tensor moment makes that assumption explicit in the frozen manuscript.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity element contributes the unchanged tensor-power channel. An identity or a nonunital component in an input matrix is retained in the full tensor space.",
+      "clause": "twirled-tensor-power",
+      "conclusion": "The resulting matrix represents the operator on the tensor power of the full channel space whose spectrum enters the contractivity predicate at tensor degree two.",
+      "definitions": "wf1404ConjugatedEntry applies the channel to the matrix unit conjugated by U dagger on the left and U on the right, then conjugates the output by U on the left.",
+      "dependencies": "Matrix.single builds the ordinary matrix units. Fintype sums and the finite product of matrix entries give the tensor-power average in product coordinates.",
+      "hypotheses": "A finite group of unitaries permits the inverse action to be taken by conjugate transpose and gives the denominator used for the uniform average.",
+      "nonvacuity": "For any qualifying subgroup and channel, every term is defined on a matrix-unit basis and each group element has a well-defined inverse.",
+      "quantifiers": "For each channel and subgroup, the sum ranges over every group element. The product ranges over the tensor factors using that same element in every factor.",
+      "scope_and_credit": "Section V.A defines the uniform conjugation twirl. Section VII applies it to the tensor-power channel, and equation (89) displays its two-copy block representation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At d equal to two the tensor operator is a sixteen-by-sixteen complex matrix, and scalar as well as traceless basis components belong to its domain.",
+      "clause": "full-complex-tensor-square",
+      "conclusion": "The spectral test is for the average of this full operator, with the scalar sector, the two single traceless-factor sectors and the doubly traceless sector all present.",
+      "definitions": "A function from Fin 2 to Fin d × Fin d labels a tensor product of two standard matrix units, yielding the complex space of dimension d to the fourth power.",
+      "dependencies": "The finite tensor indexing and entry multiplication suffice for this representation. Section VII uses an equivalent Liouville basis for the same full tensor square.",
+      "hypotheses": "The same group element is passed to the entry function at every k. The finite design and CPTP premises from the target remain in force.",
+      "nonvacuity": "Tensor products of all pairs of matrix units form a basis, so the displayed operator has defined entries on the entire tensor square throughout the allowed dimensions.",
+      "quantifiers": "At n equal to two, both row and column indices are pairs of matrix-unit indices, each drawn independently from the full matrix basis.",
+      "scope_and_credit": "Definition 15 uses the tensor power of the original channel, and equation (89) confirms the whole space on which the two-copy operator acts.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated unit-circle roots contribute repeatedly to the count. The scalar trace-preserving sector contributes the root one in the block form of equation (89).",
+      "clause": "unit-circle-count",
+      "conclusion": "The retained multiset has cardinality at most one for the full tensor power at n equal to two. This is the affirmative direction of the paper’s question.",
+      "definitions": "charpoly.roots is a multiset of complex roots. The filter keeps modulus exactly one and card counts the retained roots with their algebraic multiplicities.",
+      "dependencies": "Mathlib supplies characteristic polynomials, complex polynomial roots as multisets, the complex norm and the multiset cardinality used for the comparison.",
+      "hypotheses": "The implication assumes complete positivity, trace preservation, the finite exact design condition and exclusion of unitary conjugation, with dimension at least two.",
+      "nonvacuity": "The trace functional supplies a unit root in the trace-preserving setting, so the inequality tests the simplicity of this peripheral root and the rest of the peripheral spectrum.",
+      "quantifiers": "Each permitted dimension, channel and finite exact-design subgroup has its own characteristic polynomial and is required to satisfy the same bound.",
+      "scope_and_credit": "Definition 15 and the paragraph preceding Proposition 16 fix this spectral obligation. Their unitarity discussion and equation (89) account for separate occurrences of the same eigenvalue.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a0ee46c234521d056c72b0aa4810e621f6439b43728752a9dbb54d118f1949cd",
+  "repository": "lean4human/L4H-20261209-162319-585C-WallmanFlammiaTwoContractivity",
+  "reviewer_operation": "site-review-h6Lwn3GPEk4U8t4BBn7FYs9FuA2cZmvu8BtQNi2g_bo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The seven anchored clauses account for the dimension and equal-dimension CPTP domain, finite unitary design subgroup, nonunitarity, exact Haar moment, uniform tensor-power conjugation, the full two-copy domain and the at-most-one spectral multiplicity bound. Definition 15, the conjecture paragraph and equation (89) give the spectral scope, while Sections II, V.A and V.B supply the group and channel conventions. The proof direction is the conjecture’s affirmative implication for every channel and design in that scope.",
+  "source_digest": "457714ffe64cbfdf2bb7adfa06dec3e2b0d4b5d358514ed1145b08a95dd6accc",
+  "target_id": "proposition"
+}
