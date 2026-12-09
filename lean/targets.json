@@ -24,6 +24,30 @@
           "value": "在上述设计条件下，该猜想为定理 17 关于任意非酉信道的随机基准测试渐近方差提供所需的谱条件。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimension two is included. A unitary conjugation is excluded by the channel premise, and repeated roots on the unit circle contribute with algebraic multiplicities.",
+        "correspondence": {
+          "conclusion": "On the full complex tensor square, the multiset of characteristic-polynomial roots of modulus one has cardinality at most one.",
+          "correspondence": "The matrix entries implement the averaged two-copy conjugation in the matrix-unit product basis. The characteristic polynomial and its root multiplicities are invariant under the Liouville change of basis.",
+          "definitions": "Sections II, V.A and V.B specify finite exact design sampling, the conjugation twirl and square CPTP maps. Definition 15 applies that twirl to the tensor-power channel.",
+          "hypotheses": "The target takes any d at least two, a completely positive trace-preserving map, a finite exact unitary 2-design subgroup and exclusion of unitary conjugation on all matrices.",
+          "reviewer": "site-review-h6Lwn3GPEk4U8t4BBn7FYs9FuA2cZmvu8BtQNi2g_bo",
+          "scope": "The registered scope is the paper’s finite uniform exact-design setting and the forward nonunitary implication in all dimensions at least two. Proposition 16 and the qubit corollary supply partial results.",
+          "source_statement": "arXiv:1404.6025v4, Section VII, PDF page 24, conjecture just before Proposition 16, with Definition 15 on page 23 and the finite exact design protocol of Section II."
+        },
+        "dependencies": "The proposition uses Mathlib complete positivity, complex matrices, compact-group Haar measure and the characteristic polynomial. Fixed TrureTuring revision 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5 supplies the separate proof.",
+        "domains": "The state-space channel extends complex-linearly to the whole square matrix algebra on Fin d. The twirl acts on the tensor square of that algebra.",
+        "evidence": {
+          "audit_sha256": "e365f605d37c5149df25eb0818d0245d88898c46a8c48f7aa68d3ff2c86a2c16",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a0ee46c234521d056c72b0aa4810e621f6439b43728752a9dbb54d118f1949cd"
+        },
+        "nonvacuity": "In dimension two a finite Clifford matrix group gives a design example and the completely depolarizing CPTP channel meets the nonunitarity premise.",
+        "preparer": "site-publication-f78c09933fff0658b0a22e8be5ec1101983e01c6",
+        "reviewer": "site-review-h6Lwn3GPEk4U8t4BBn7FYs9FuA2cZmvu8BtQNi2g_bo",
+        "source_sha256": "457714ffe64cbfdf2bb7adfa06dec3e2b0d4b5d358514ed1145b08a95dd6accc",
+        "target_digest": "f7408a523fd67db74affd2cf24c76a7da626eacbddd67008f02662a36bf7bca9"
+      },
       "source": {
         "authors": [
           "Joel J. Wallman",
@@ -35,7 +59,7 @@
         "revision": "f78c09933fff0658b0a22e8be5ec1101983e01c6",
         "sha256": "457714ffe64cbfdf2bb7adfa06dec3e2b0d4b5d358514ed1145b08a95dd6accc"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f7408a523fd67db74affd2cf24c76a7da626eacbddd67008f02662a36bf7bca9"
     }
   }
