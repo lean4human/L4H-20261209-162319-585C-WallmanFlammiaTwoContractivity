@@ -32,11 +32,11 @@
         "locator": "Section VII, PDF p. 24, unnumbered conjecture immediately before Proposition 16. Definition 15 is on p. 23. Section II, pp. 2–3, specifies the finite exact unitary 2-design, and Section V.A, p. 8, defines the group twirl.",
         "path": "README.md",
         "prior_credit": "Wallman and Flammia prove the unital case in Proposition 16 and state the qubit corollary in the preceding paragraph. The fixed TrureTuring declaration proves the finite exact-design conjecture in all dimensions d ≥ 2, including nonunital channels.",
-        "revision": "f78c09933fff0658b0a22e8be5ec1101983e01c6",
-        "sha256": "457714ffe64cbfdf2bb7adfa06dec3e2b0d4b5d358514ed1145b08a95dd6accc"
+        "revision": "91ff6f9923d0fd925d5aa46cf2ddc9217ff508c1",
+        "sha256": "accf2a641e4b6e44bca8e8bbb6b861ed9f05f03a1949df00e390b53702d2f6ab"
       },
       "state": "preparing",
-      "target_digest": "f7408a523fd67db74affd2cf24c76a7da626eacbddd67008f02662a36bf7bca9"
+      "target_digest": "99773630e3373e6a96fb2803eddb6cc249322d789f33a52523f7d9f7ffbf3cb9"
     }
   }
 }
