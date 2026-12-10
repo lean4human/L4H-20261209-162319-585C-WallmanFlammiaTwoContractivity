@@ -10,7 +10,7 @@ import Mathlib.MeasureTheory.SpecificCodomains.Pi
 import Mathlib.Topology.Algebra.Star.Unitary
 
 open Matrix MeasureTheory TopologicalSpace
-open scoped BigOperators Matrix.Norms.Elementwise
+open scoped BigOperators ComplexOrder Matrix.Norms.Elementwise
 
 local instance wf1404UnitaryCompactSpace (I : Type*) [Fintype I] [DecidableEq I] :
     CompactSpace (Matrix.unitaryGroup I ℂ) := by
@@ -23,7 +23,7 @@ local instance wf1404UnitaryCompactSpace (I : Type*) [Fintype I] [DecidableEq I]
     rw [Matrix.norm_le_iff (by norm_num : (0 : ℝ) ≤ 1)]
     exact entry_norm_bound_of_unitary hU
 
-local instance wf1404UnitaryMeasurableSpace (I : Type*) [Fintype I] [DecidableEq I] :
+noncomputable local instance wf1404UnitaryMeasurableSpace (I : Type*) [Fintype I] [DecidableEq I] :
     MeasurableSpace (Matrix.unitaryGroup I ℂ) :=
   borel _
 
