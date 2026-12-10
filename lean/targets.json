@@ -24,6 +24,30 @@
           "value": "在上述设计条件下，该猜想为定理 17 关于任意非酉信道的随机基准测试渐近方差提供所需的谱条件。"
         }
       },
+      "review": {
+        "boundary_cases": "The range includes qubits. Scalar dimension gives only the unitary identity trace-preserving endomap. Repeated unit-circle roots contribute their algebraic multiplicity.",
+        "correspondence": {
+          "conclusion": "The characteristic-root multiset of the two-copy group twirl contains at most one entry with complex modulus equal to one.",
+          "correspondence": "The matrix-unit entries implement the source conjugation with the same group element on both tensor factors. The characteristic-root count represents the spectral condition with algebraic multiplicity, as used in the block and Jordan arguments.",
+          "definitions": "The formalization uses CPTP maps on the full complex matrix algebra, finite unitary subgroups with the exact Haar second moment, and the adjoint-conjugation twirl on the full tensor square.",
+          "hypotheses": "Dimension is at least two. The channel preserves trace and is completely positive and nonunitary. The finite unitary subgroup has the exact design moment.",
+          "reviewer": "site-review-Tt0RtVTRcW-QsKpEt_a4enGGa7LcpefP4dv1IiX0uWI",
+          "scope": "The statement takes the finite exact subgroup scope of the protocol. The unital case and qubit corollary credit the paper, and the full finite-design proof credits the fixed TrureTuring declaration.",
+          "source_statement": "The conjecture immediately before Proposition 16 asserts that every nonunitary channel is two-contractive. Definition 15 gives the spectral criterion, and Sections II and V.A supply the design and twirl conventions."
+        },
+        "dependencies": "The target depends on Mathlib completely positive maps, finite matrix operations, normalized compact Haar measure and characteristic-polynomial roots.",
+        "domains": "The variables range over natural dimensions, complex matrix endomaps, finite unitary subgroups and the full complex matrix-unit tensor basis.",
+        "evidence": {
+          "audit_sha256": "27180252ca7324fa630b51f7aad505f48b3f07e3479c944099c110e434c9a3f7",
+          "owner_pull_request": 2,
+          "proposal_sha256": "cd430dc2296d4fb1f45f8de494f5baacde53802caf69dc9c6915285131c274da"
+        },
+        "nonvacuity": "The qubit Clifford design together with the completely depolarizing qubit channel gives a finite exact design and a nonunitary CPTP channel meeting the premises.",
+        "preparer": "site-publication-91ff6f9923d0fd925d5aa46cf2ddc9217ff508c1",
+        "reviewer": "site-review-Tt0RtVTRcW-QsKpEt_a4enGGa7LcpefP4dv1IiX0uWI",
+        "source_sha256": "accf2a641e4b6e44bca8e8bbb6b861ed9f05f03a1949df00e390b53702d2f6ab",
+        "target_digest": "99773630e3373e6a96fb2803eddb6cc249322d789f33a52523f7d9f7ffbf3cb9"
+      },
       "source": {
         "authors": [
           "Joel J. Wallman",
@@ -35,7 +59,7 @@
         "revision": "91ff6f9923d0fd925d5aa46cf2ddc9217ff508c1",
         "sha256": "accf2a641e4b6e44bca8e8bbb6b861ed9f05f03a1949df00e390b53702d2f6ab"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "99773630e3373e6a96fb2803eddb6cc249322d789f33a52523f7d9f7ffbf3cb9"
     }
   }
