@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The qubit dimension is included. In dimension one the complex-linear trace-preserving endomap is the identity, which is unitary.",
+      "clause": "channel-and-dimension",
+      "conclusion": "These binders and the trace premise supply the channel and dimension to the two-copy spectral assertion.",
+      "definitions": "CStarMatrix on Fin d represents the full complex matrix algebra, and CompletelyPositiveMap implements complex linearity and complete positivity.",
+      "dependencies": "Mathlib supplies the CStarMatrix, CompletelyPositiveMap and Matrix.trace interfaces used for the channel.",
+      "hypotheses": "Universal equality of the traces of Λ ρ and ρ expresses trace preservation on all matrices, as required for the channels in Section V.B.2.",
+      "nonvacuity": "The map X ↦ Tr(X) I/2 is a completely positive and trace-preserving qubit channel and belongs to the quantified type.",
+      "quantifiers": "Every natural dimension at least two is quantified, and the channel ranges over all completely positive endomaps in the chosen dimension.",
+      "scope_and_credit": "Wallman and Flammia pose the conjecture in arbitrary dimension and explain the already settled qubit case before Proposition 16.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The subgroup contains its identity, so the uniform averaging factor has positive denominator.",
+      "clause": "finite-exact-design",
+      "conclusion": "The spectral conclusion applies to every such subgroup satisfying the exact moment equality.",
+      "definitions": "The subgroup consists of unitary matrices. Its Fintype instance enumerates every subgroup element for the uniform average.",
+      "dependencies": "Matrix.unitaryGroup, Subgroup, Fintype.card and finite sums specify the group and the uniform weights.",
+      "hypotheses": "The displayed condition requires equality of its balanced second moment and the Haar second moment in the same dimension.",
+      "nonvacuity": "The qubit Clifford design in Section II has a finite unitary lift, with central phases cancelling in the balanced moment.",
+      "quantifiers": "Each finite subgroup of the unitary group is quantified, and the design equality is a premise for that entire subgroup.",
+      "scope_and_credit": "The finite exact subgroup setting follows the protocol in Section II and the setting of Proposition 16.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Unitary conjugation lies outside the premise, and nonunital channels in higher dimensions are within the quantified range.",
+      "clause": "nonunitarity",
+      "conclusion": "The target concludes two-contractivity whenever the quantified channel meets this premise and the other stated hypotheses.",
+      "definitions": "wf1404Action transports the map to ordinary matrices, and conjTranspose is the inverse for a unitary element.",
+      "dependencies": "CStarMatrix.ofMatrix and its inverse transport matrices, and Matrix.unitaryGroup supplies the candidate conjugators.",
+      "hypotheses": "This premise expresses the conjecture’s nonunitary condition on the channel alongside complete positivity and trace preservation.",
+      "nonvacuity": "The completely depolarizing qubit channel sends different pure states to the same output, so it cannot be unitary conjugation.",
+      "quantifiers": "The premise negates the existence of one unitary implementing the channel action on every matrix input.",
+      "scope_and_credit": "The nonunitary hypothesis is the one in the conjecture paragraph. Proposition 16 gives an iff in the unital case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the identity group element the entries reduce to those of the original channel on the same matrix units.",
+      "clause": "conjugated-channel",
+      "conclusion": "The formula realizes the matrix entries of the paper’s conjugated channel in a full matrix-unit basis.",
+      "definitions": "Matrix.single gives the input basis element E. The component formula is the corresponding entry of U Λ(U† E U) U†.",
+      "dependencies": "The formula uses Mathlib matrix multiplication, conjugate transpose and matrix units with the transported channel action.",
+      "hypotheses": "The chosen subgroup element is unitary, so its conjugate transpose gives the inverse in the inner conjugation.",
+      "nonvacuity": "Matrix units give a basis of the full complex matrix algebra in every allowed dimension, so the entries are defined for every group element.",
+      "quantifiers": "One unitary is chosen for the conjugated channel. Its columns and output entries range over all matrix-unit index pairs.",
+      "scope_and_credit": "Section V.A specifies the conjugation convention using the representation of the element, the operator and the representation of the inverse.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The helper accepts arbitrary finite tensor exponents. The final assertion instantiates the helper at exponent two.",
+      "clause": "two-copy-twirl",
+      "conclusion": "The matrix represents the uniformly twirled tensor square whose characteristic roots are counted in the source assertion.",
+      "definitions": "Each term multiplies entries of the same conjugated channel, giving a matrix entry of its tensor square.",
+      "dependencies": "The construction uses the conjugated-channel entries, a finite product over tensor coordinates and a finite group sum.",
+      "hypotheses": "The finite nonempty subgroup supplies the uniform normalization, and the outer target assumes its exact design moment.",
+      "nonvacuity": "In dimension two the full two-copy matrix-unit basis has sixteen elements, so the formula gives an endomorphism on that space.",
+      "quantifiers": "The sum ranges over every element of G. Setting n equal to two makes the product range over both tensor positions.",
+      "scope_and_credit": "Definition 15 specifies the twirled tensor power. Equation (89) identifies the two-copy operator used by this target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The full two-copy operator has d to the fourth power rows and columns. Compactness lets the Haar measure have total mass one.",
+      "clause": "exact-moment-and-tensor-domain",
+      "conclusion": "The moment premise is used for the spectral assertion on the full complex tensor square of the Liouville representation.",
+      "definitions": "Entrywise star gives complex conjugation. The pair of Kronecker squares gives the balanced moment. Haar is normalized on the whole compact group.",
+      "dependencies": "Kronecker products, complex star, compact-group Haar measure and the full matrix-unit index type provide the stated objects.",
+      "hypotheses": "Equality of the two moments is exact. The tensor action uses all complex matrix units in each of its factors.",
+      "nonvacuity": "The finite qubit Clifford design in Section II provides a known setting where the equality of the moments is satisfied.",
+      "quantifiers": "The Haar integral ranges over the full unitary group and the discrete moment sums over all elements of the finite subgroup.",
+      "scope_and_credit": "Section II gives the exact Haar moment requirement. The full block representation in Eq. (89) supports the tensor domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A repeated peripheral root contributes its full multiplicity. The preserved trace functional already supplies eigenvalue one.",
+      "clause": "unit-circle-spectrum",
+      "conclusion": "Filtering on ‖z‖ = 1 and requiring the cardinality to be at most one formalizes Definition 15 for two copies.",
+      "definitions": "The characteristic polynomial is monic and its complex roots form a multiset that records algebraic multiplicity. Complex norm is modulus.",
+      "dependencies": "Matrix.charpoly, Polynomial.roots, the multiset operations and the complex norm determine the peripheral root count.",
+      "hypotheses": "The completely positive, trace-preserving, nonunitary channel and the exact design remain fixed throughout the spectral test.",
+      "nonvacuity": "The matrix acts on a positive-dimensional full complex tensor square, and its invariant trace functional gives a peripheral root.",
+      "quantifiers": "The conclusion counts roots for every allowed dimension, channel and subgroup that satisfies the hypotheses of the proposition.",
+      "scope_and_credit": "The positive assertion is Wallman and Flammia’s conjecture, and the cited TrureTuring result proves the registered finite exact scope.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "cd430dc2296d4fb1f45f8de494f5baacde53802caf69dc9c6915285131c274da",
+  "repository": "lean4human/L4H-20261209-162319-585C-WallmanFlammiaTwoContractivity",
+  "reviewer_operation": "site-review-Tt0RtVTRcW-QsKpEt_a4enGGa7LcpefP4dv1IiX0uWI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript states the proposition in both languages and specifies the channel, exact subgroup design, adjoint action, twirl and spectrum. Section II fixes the finite exact design convention, Section V gives the matrix representation and uniform group twirl, and Definition 15 and the conjecture immediately before Proposition 16 give the positive direction and quantifiers. Equation (89) and the Jordan argument show how the full operator and algebraic multiplicities enter. The paired clauses cover every hypothesis, the double-copy construction and the complete spectral conclusion. The paper settles the unital and qubit cases, and the fixed TrureTuring proof covers the registered finite exact scope.",
+  "source_digest": "accf2a641e4b6e44bca8e8bbb6b861ed9f05f03a1949df00e390b53702d2f6ab",
+  "target_id": "proposition"
+}
